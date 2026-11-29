@@ -1,11 +1,11 @@
 # Summary audit rubric (issue #34)
 
 Written before any summary was read for this audit. (The only summaries seen earlier were the three hand-read
-examples already in `docs/results/prelim_bank77.md` section 6.) One rater; the audit says so wherever it is
+examples already in `docs/results/prelim_bank77.md` section 6.) Two rater; the audit says so wherever it is
 reported. The key files (`summary_audit_key_*.csv`) are not in the repo; do not generate them (`make_audit_sheet.py
 --write-key`) until the rating is done: the sheet hides which method wrote which summary.
 
-(2026-11-16: as a stand-in until the human rating is done, two AI raters rated copies of the sheets and the keys were generated locally to score them; see `docs/results/summary_quality.md` section 5. The human hand check is still one rater, rating the blank sheets without the keys.)
+(2026-11-16: as a stand-in until the human rating is done, two AI raters rated copies of the sheets and the keys were generated locally to score them; see `docs/results/summary_quality.md` section 5. The human hand check is rated from the blank sheets without the keys.)
 
 ## Two raters and their disagreements
 
