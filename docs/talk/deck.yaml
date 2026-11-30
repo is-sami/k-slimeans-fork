@@ -122,27 +122,64 @@ slides:
 
 # ---------------------------------------------------------------------------------------------- Part 2 (Samiksha and Nabin, 3 min)
 
+# Split: Samiksha presents the left column of 2.1 (summaries as centroids), Nabin the right (LLM-assisted
+# clustering and its cost); 2.2 is shared. Every "TODO(Nabin)" line below is Nabin's to fill in from his
+# half of docs/related_work_notes.md (#80, #105).
+
 - id: "2.1"
   part: 2
   speaker: "Samiksha, Nabin"
   minutes: 1.5
-  type: placeholder
+  type: two_column
   title: "Closest work"
-  todo: "TODO(#80): the closest work on summary or prototype centroids and on LLM-assisted clustering, with its cost."
-  sources: ["#80", "docs/related_work_notes.md (once merged)"]
+  left:
+    heading: "Summaries as centroids (Samiksha)"
+    items:
+      - "**Diaz-Rodriguez (ICLR 2026)**: replaces k-means centroids with embedded summaries every few iterations; extractive or large LLMs, none under 10B"
+      - "**NILC (2026)**: an LLM summary per cluster as a \"semantic centroid\", used beside the numeric one; API models"
+      - "**HERCULES (2025)**: a local Gemma-3-4B writes cluster summaries, which are embedded to build the next level of a hierarchy"
+      - "Elsewhere the text is the end product: cluster labels and descriptions (GoalEx, TopicGPT, Clio)"
+  right:
+    heading: "LLM-assisted clustering and its cost (Nabin)"
+    items:
+      # TODO(Nabin): replace these three lines with your closest cost-side papers (one line each, what they do and what they cost).
+      - "TODO(Nabin): **ClusterLLM (2023)**: LLM triplet and pairwise questions under a query budget"
+      - "TODO(Nabin): **Cequel** and **few-shot LLM clustering (Viswanathan 2024)**: what they spend LLM calls on"
+      - "TODO(Nabin): small-model LLM clustering (e.g. bag-of-texts, SPILL), and which papers report compute cost"
+  source: "Related work · docs/related_work_notes.md (#80) · sec/4_lit_review.tex"
   notes: |
-    [1:30] TODO(#80, Samiksha and Nabin).
+    [0:45, Samiksha]
+    - The base paper is the method we build on. Its summarizers are extractive or large LLMs; it never tried a model under 10B.
+    - NILC is the closest follow-up: it also embeds an LLM summary of each cluster, but adds it next to the numeric centroid instead of replacing it.
+    - HERCULES does use a small local model (Gemma-3-4B) for cluster summaries, but to build a hierarchy, not as centroids inside k-means.
+    - Most other work treats the generated text as the final label or description, not as something fed back into the clustering.
+    Handoff: "Nabin, on the cost side."
+    [0:45, Nabin]
+    TODO(Nabin): your papers in one or two sentences each, and what they report about cost.
 
 - id: "2.2"
   part: 2
   speaker: "Samiksha, Nabin"
   minutes: 1.5
-  type: placeholder
+  type: bullets
   title: "What we add"
-  todo: "TODO(#80): what this project adds over that work: small local models, the step-1 replay and swap test, cost against the extractive summarizer."
-  sources: ["#80"]
+  items:
+    - "**Small local summarizers**: Qwen3 0.6B, 1.7B and 4B, run locally, against the extractive summarizer"
+    - "**Replacement inside Lloyd**: the summary replaces the centroid, as in the base paper, not added beside it as in NILC"
+    - "**What one replacement does**: the step-1 replay and swap test; the base paper reports only final results"
+    - "**Paired seeds** on a shared initialization, so each method is compared on the same starting point"
+    # TODO(Nabin): check this line against your notes; add how prior work reports cost (e.g. the base paper's
+    # anecdotal "under $1" for GPT-4o) once #10 has the dollar figures.
+    - "**Measured cost** per summarizer, against the extractive one (TODO(Nabin): how prior work reports cost)"
+  source: "Related work · docs/related_work_notes.md (#80) · sec/4_lit_review.tex, What we add"
   notes: |
-    [1:30] TODO(#80, Samiksha and Nabin). End with the handoff to Cooper: "So what does a replacement actually do?"
+    [0:45, Samiksha]
+    - The question no one we found has asked: is a small, locally run generative summarizer a better centroid than an extractive one?
+    - First two bullets: small local models, and the summary really replaces the centroid.
+    - Third bullet: we look inside a single replacement step, which the base paper doesn't report.
+    [0:45, Nabin]
+    TODO(Nabin): paired seeds and measured cost; why cost matters for choosing a summarizer.
+    End with the handoff to Cooper: "So what does a replacement actually do?"
 
 # ---------------------------------------------------------------------------------------------- Part 3 (Cooper, 8 min)
 
